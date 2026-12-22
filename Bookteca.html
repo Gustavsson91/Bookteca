@@ -153,14 +153,20 @@
                     <select id="filter-genre" onchange="renderCatalog()" class="bg-library-950 border border-library-700 rounded-xl px-3 py-2.5 text-sm text-zinc-200 focus:outline-none focus:border-emerald-500">
                         <option value="">Género (Todos)</option>
                     </select>
-                    <select id="filter-sort" onchange="renderCatalog()" class="bg-library-950 border border-library-700 rounded-xl px-3 py-2.5 text-sm text-zinc-200 focus:outline-none focus:border-emerald-500">
-                        <option value="read_desc">Más recientes leídos</option>
-                        <option value="read_asc">Más antiguos leídos</option>
-                        <option value="year_desc">Publicación (Nuevos)</option>
-                        <option value="year_asc">Publicación (Clásicos)</option>
-                        <option value="pages_desc">Mayor cant. páginas</option>
-                        <option value="title_asc">Título (A-Z)</option>
-                    </select>
+                    <div class="flex gap-1">
+                        <select id="filter-sort" onchange="renderCatalog()" class="flex-1 min-w-0 bg-library-950 border border-library-700 rounded-xl px-3 py-2.5 text-sm text-zinc-200 focus:outline-none focus:border-emerald-500">
+                            <option value="read">Fecha de lectura</option>
+                            <option value="year">Año de publicación</option>
+                            <option value="edition">Año de edición</option>
+                            <option value="pages">Cantidad de páginas</option>
+                            <option value="reads">Veces leído</option>
+                            <option value="title">Título</option>
+                            <option value="author">Autor (apellido)</option>
+                        </select>
+                        <button type="button" id="sort-dir-btn" onclick="toggleSortDir()" title="Cambiar orden" class="px-3 rounded-xl bg-library-950 border border-library-700 text-zinc-200 hover:text-emerald-400 hover:border-emerald-500 transition-all">
+                            <i id="sort-dir-icon" class="fa-solid fa-arrow-down-wide-short"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -277,7 +283,7 @@
                         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500"></i>
                         <input type="text" id="book-search-input" onkeydown="if(event.key==='Enter') searchBooksOnline()" placeholder="Ej: Rayuela, Borges, 9788437604947..." class="w-full bg-library-950 border border-library-700 rounded-xl pl-10 pr-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500">
                     </div>
-                    <input type="date" id="book-read-date" class="bg-library-950 border border-library-700 rounded-xl px-3 py-3 text-sm text-white focus:outline-none focus:border-emerald-500">
+                    <input type="date" id="book-read-date" title="Fecha de lectura (opcional)" class="bg-library-950 border border-library-700 rounded-xl px-3 py-3 text-sm text-white focus:outline-none focus:border-emerald-500">
                     <button onclick="searchBooksOnline()" class="bg-emerald-500 hover:bg-emerald-600 text-library-950 font-semibold rounded-xl px-5 py-3 text-sm transition-all flex items-center justify-center gap-2">
                         <i class="fa-solid fa-search"></i> Buscar
                     </button>
@@ -894,6 +900,26 @@
                 items.map(i => `<option value="${i}" ${i === current ? 'selected' : ''}>${i}</option>`).join('');
         }
 
+        // Orden: criterio (select) + dirección (botón). Los libros sin valor van siempre al final.
+        let sortDir = 'desc';
+        const SORT_KEYS = {
+            read: b => b.readDate || '',
+            year: b => b.year || null,
+            edition: b => b.editionYear || null,
+            pages: b => b.pages || null,
+            reads: b => datesOf(b).length || null,
+            title: b => (b.title || '').toLowerCase(),
+            author: b => ((b.authors || [])[0] || '').split(' ').pop().toLowerCase()
+        };
+
+        function toggleSortDir() {
+            sortDir = sortDir === 'desc' ? 'asc' : 'desc';
+            document.getElementById('sort-dir-icon').className =
+                'fa-solid ' + (sortDir === 'desc' ? 'fa-arrow-down-wide-short' : 'fa-arrow-up-wide-short');
+            document.getElementById('sort-dir-btn').title = sortDir === 'desc' ? 'Descendente (cambiar a ascendente)' : 'Ascendente (cambiar a descendente)';
+            renderCatalog();
+        }
+
         function renderCatalog() {
             const emptyBox = document.getElementById('catalog-empty');
             const grid = document.getElementById('catalog-grid');
@@ -931,16 +957,16 @@
                 return true;
             });
 
+            const getKey = SORT_KEYS[fSort] || SORT_KEYS.read;
+            const dir = sortDir === 'asc' ? 1 : -1;
             filtered.sort((a, b) => {
-                switch (fSort) {
-                    case 'read_desc': return (b.readDate || '').localeCompare(a.readDate || '');
-                    case 'read_asc': return (a.readDate || '').localeCompare(b.readDate || '');
-                    case 'year_desc': return (b.year || 0) - (a.year || 0);
-                    case 'year_asc': return (a.year || 0) - (b.year || 0);
-                    case 'pages_desc': return (b.pages || 0) - (a.pages || 0);
-                    case 'title_asc': return (a.title || '').localeCompare(b.title || '');
-                    default: return 0;
-                }
+                const va = getKey(a), vb = getKey(b);
+                const ma = va === null || va === '', mb = vb === null || vb === '';
+                if (ma && mb) return 0;
+                if (ma) return 1;
+                if (mb) return -1;
+                if (typeof va === 'string') return va.localeCompare(vb) * dir;
+                return (va - vb) * dir;
             });
 
             grid.innerHTML = filtered.map(b => `
@@ -1377,21 +1403,21 @@
         function addBookFromResult(idx) {
             const chosen = lastSearchResults[idx];
             if (!chosen) return;
-            const fecha = document.getElementById('book-read-date').value || todayISO();
+            const fecha = document.getElementById('book-read-date').value; // vacío = sin fecha de lectura
             const existente = books.find(b =>
                 (chosen.isbn && b.isbn === chosen.isbn) ||
                 (b.title.toLowerCase() === chosen.title.toLowerCase() && (b.authors[0] || '').toLowerCase() === (chosen.authors[0] || '').toLowerCase())
             );
 
             if (existente) {
-                setDates(existente, [...datesOf(existente), fecha]);
+                if (fecha) setDates(existente, [...datesOf(existente), fecha]);
                 updateBadges();
                 showToast(`"${existente.title}" ya estaba: se sumó una nueva lectura.`, 'success');
             } else {
                 const newBook = normalizeBook({
                     id: 'book-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
                     ...chosen,
-                    readDates: [fecha],
+                    readDates: fecha ? [fecha] : [],
                     topics: [],
                     notes: ''
                 });
@@ -1416,7 +1442,7 @@
             const publisher = document.getElementById('man-publisher').value.trim();
             const genres = document.getElementById('man-genres').value.split(',').map(s => s.trim()).filter(Boolean);
             const coverUrl = document.getElementById('man-cover-url').value.trim();
-            const fecha = document.getElementById('book-read-date').value || todayISO();
+            const fecha = document.getElementById('book-read-date').value; // vacío = sin fecha de lectura
 
             const newBook = normalizeBook({
                 id: 'manual-' + Date.now(),
@@ -1429,7 +1455,7 @@
                 genres,
                 language: 'es',
                 cover: manualCoverDataUrl || coverUrl || PLACEHOLDER_COVER,
-                readDates: [fecha],
+                readDates: fecha ? [fecha] : [],
                 topics: [],
                 notes: ''
             });
