@@ -300,7 +300,13 @@
                         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500"></i>
                         <input type="text" id="book-search-input" onkeydown="if(event.key==='Enter') searchBooksOnline()" placeholder="Ej: Rayuela, Borges, 9788437604947..." class="w-full bg-library-950 border border-library-700 rounded-xl pl-10 pr-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500">
                     </div>
-                    <input type="date" id="book-read-date" title="Fecha de lectura (opcional)" class="bg-library-950 border border-library-700 rounded-xl px-3 py-3 text-sm text-white focus:outline-none focus:border-emerald-500">
+                    <div class="flex flex-col">
+                        <label for="book-read-date" class="text-[11px] text-zinc-400 mb-1">Fecha de lectura <span class="text-zinc-500">(opcional)</span></label>
+                        <div class="flex items-center gap-2">
+                            <input type="date" id="book-read-date" class="flex-1 min-w-0 bg-library-950 border border-library-700 rounded-xl px-3 py-3 text-sm text-white focus:outline-none focus:border-emerald-500">
+                            <button type="button" onclick="document.getElementById('book-read-date').value=''" class="shrink-0 px-2.5 py-2 rounded-lg text-[11px] text-zinc-300 bg-library-800 hover:bg-library-700 border border-library-700">Sin fecha</button>
+                        </div>
+                    </div>
                     <button onclick="searchBooksOnline()" class="bg-emerald-500 hover:bg-emerald-600 text-library-950 font-semibold rounded-xl px-5 py-3 text-sm transition-all flex items-center justify-center gap-2">
                         <i class="fa-solid fa-search"></i> Buscar
                     </button>
