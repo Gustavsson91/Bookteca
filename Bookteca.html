@@ -12,8 +12,8 @@
     <title>Bookteca — Mi Catálogo de Lecturas</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Fraunces (editorial) + Inter (UI) -->
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Chart.js para gráficos de estadísticas -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <!-- FontAwesome para íconos -->
@@ -42,16 +42,8 @@
     <style>
         body {
             background-color: #09090b;
-            background-image:
-                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(16, 185, 129, 0.14), transparent),
-                radial-gradient(ellipse 60% 40% at 85% 10%, rgba(245, 158, 11, 0.06), transparent);
-            background-attachment: fixed;
             color: #f4f4f5;
             font-family: 'Inter', sans-serif;
-        }
-        .font-serif-display {
-            font-family: 'Fraunces', Georgia, serif;
-            letter-spacing: -0.02em;
         }
         /* Scrollbar personalizada */
         ::-webkit-scrollbar {
@@ -85,7 +77,7 @@
     <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 pointer-events-none"></div>
 
     <!-- Barra de navegación superior -->
-    <header class="sticky top-0 z-40 bg-library-950/85 backdrop-blur-md border-b border-white/10">
+    <header class="sticky top-0 z-40 bg-library-950/90 backdrop-blur-md border-b border-library-700/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <!-- Logo -->
@@ -94,13 +86,13 @@
                         <i class="fa-solid fa-book-open text-lg"></i>
                     </div>
                     <div>
-                        <h1 class="font-serif-display font-bold text-lg sm:text-xl leading-tight tracking-tight text-white">Bookteca</h1>
+                        <h1 class="font-bold text-base sm:text-lg leading-tight tracking-tight text-white">Bookteca</h1>
                         <p class="text-[11px] text-zinc-400 hidden sm:block">Catálogo Personal + Estadísticas de Lectura</p>
                     </div>
                 </div>
 
                 <!-- Navegación por pestañas (Desktop) -->
-                <nav class="hidden md:flex items-center gap-1 bg-library-900/70 backdrop-blur-md p-1 rounded-xl border border-white/10">
+                <nav class="hidden md:flex items-center gap-1 bg-library-900 p-1 rounded-xl border border-library-700/50">
                     <button onclick="switchTab('catalog')" data-tab="catalog" class="tab-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 bg-library-800 text-white shadow">
                         <i class="fa-solid fa-grip text-xs"></i> Biblioteca
                         <span id="badge-total" class="text-[11px] bg-library-700 px-1.5 py-0.5 rounded-full text-zinc-300">0</span>
@@ -115,10 +107,10 @@
 
                 <!-- Botón configuración Sincronización / API -->
                 <div class="flex items-center gap-2">
-                    <span id="cloud-status" class="hidden sm:flex items-center gap-1.5 text-[11px] text-zinc-400 bg-library-900/70 border border-white/10 px-2.5 py-1.5 rounded-xl" title="Estado de sincronización">
+                    <span id="cloud-status" class="hidden sm:flex items-center gap-1.5 text-[11px] text-zinc-400 bg-library-900 border border-library-700/60 px-2.5 py-1.5 rounded-xl" title="Estado de sincronización">
                         <span class="w-2 h-2 rounded-full bg-zinc-500"></span> Local
                     </span>
-                    <button onclick="openSettingsModal()" class="p-2.5 rounded-xl bg-library-900/70 border border-white/10 text-zinc-300 hover:text-emerald-400 hover:border-emerald-500/40 transition-all flex items-center gap-2 text-xs font-medium" title="Sincronizar con celular y configurar opciones">
+                    <button onclick="openSettingsModal()" class="p-2.5 rounded-xl bg-library-900 border border-library-700/60 text-zinc-300 hover:text-emerald-400 hover:border-emerald-500/40 transition-all flex items-center gap-2 text-xs font-medium" title="Sincronizar con celular y configurar opciones">
                         <i class="fa-solid fa-cloud"></i>
                         <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
                         <span class="hidden sm:inline">Sincronizar</span>
@@ -130,8 +122,8 @@
         <!-- Navegación móvil -->
         <div class="md:hidden flex overflow-x-auto px-4 pb-2.5 gap-2 no-scrollbar">
             <button onclick="switchTab('catalog')" data-tab="catalog" class="tab-btn-mob shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-library-800 text-white">Biblioteca</button>
-            <button onclick="switchTab('stats')" data-tab="stats" class="tab-btn-mob shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 bg-library-900/70 border border-white/5">Estadísticas</button>
-            <button onclick="switchTab('add')" data-tab="add" class="tab-btn-mob shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 bg-library-900/70 border border-white/5">+ Cargar</button>
+            <button onclick="switchTab('stats')" data-tab="stats" class="tab-btn-mob shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 bg-library-900">Estadísticas</button>
+            <button onclick="switchTab('add')" data-tab="add" class="tab-btn-mob shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 bg-library-900">+ Cargar</button>
         </div>
     </header>
 
@@ -142,36 +134,43 @@
              SECCIÓN 1: BIBLIOTECA VISUAL Y FILTROS
         =========================================== -->
         <section id="tab-catalog" class="space-y-6">
-            <!-- Barra de filtros compacta (glassmorphism) -->
-            <div class="bg-library-900/60 backdrop-blur-md border border-white/10 rounded-2xl p-3.5 shadow-lg">
-                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-12 gap-2.5">
-                    <div class="col-span-2 sm:col-span-4 lg:col-span-4 relative">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
-                        <input type="text" id="filter-search" autocomplete="off" oninput="renderCatalog()" placeholder="Buscar título, autor, editorial o tema..." class="w-full bg-library-950/80 border border-white/10 rounded-xl pl-9 pr-3 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500/70 transition-colors">
-                    </div>
-                    <select id="filter-read-year" onchange="renderCatalog()" class="lg:col-span-2 w-full min-w-0 bg-library-950/80 border border-white/10 rounded-xl px-2.5 py-2 text-xs sm:text-sm text-zinc-200 focus:outline-none focus:border-emerald-500/70 transition-colors">
-                        <option value="">Año lectura</option>
-                    </select>
-                    <select id="filter-pub-year" onchange="renderCatalog()" class="lg:col-span-2 w-full min-w-0 bg-library-950/80 border border-white/10 rounded-xl px-2.5 py-2 text-xs sm:text-sm text-zinc-200 focus:outline-none focus:border-emerald-500/70 transition-colors">
-                        <option value="">Publicación</option>
-                    </select>
-                    <select id="filter-author" onchange="renderCatalog()" class="lg:col-span-2 w-full min-w-0 bg-library-950/80 border border-white/10 rounded-xl px-2.5 py-2 text-xs sm:text-sm text-zinc-200 focus:outline-none focus:border-emerald-500/70 transition-colors">
-                        <option value="">Autor/a</option>
-                    </select>
-                    <select id="filter-genre" onchange="renderCatalog()" class="lg:col-span-2 w-full min-w-0 bg-library-950/80 border border-white/10 rounded-xl px-2.5 py-2 text-xs sm:text-sm text-zinc-200 focus:outline-none focus:border-emerald-500/70 transition-colors">
-                        <option value="">Género</option>
-                    </select>
-                    <div class="col-span-2 sm:col-span-4 lg:col-span-4 flex gap-2">
-                        <select id="filter-sort" onchange="renderCatalog()" class="flex-1 min-w-0 bg-library-950/80 border border-white/10 rounded-xl px-2.5 py-2 text-xs sm:text-sm text-zinc-200 focus:outline-none focus:border-emerald-500/70 transition-colors">
-                            <option value="read">Ordenar: Fecha de lectura</option>
-                            <option value="year">Ordenar: Año de publicación</option>
-                            <option value="edition">Ordenar: Año de edición</option>
-                            <option value="pages">Ordenar: Cantidad de páginas</option>
-                            <option value="reads">Ordenar: Veces leído</option>
-                            <option value="title">Ordenar: Título</option>
-                            <option value="author">Ordenar: Autor (apellido)</option>
+            <!-- Barra de filtros: buscar y filtrar -->
+            <div class="bg-library-900 border border-library-700/60 rounded-2xl p-4 shadow-lg space-y-4">
+                <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 mb-2">Buscar y filtrar</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+                        <div class="sm:col-span-2 lg:col-span-4 relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-sm"></i>
+                            <input type="text" id="filter-search" autocomplete="off" oninput="renderCatalog()" placeholder="Buscar título, autor, editorial o tema..." class="w-full bg-library-950 border border-library-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <select id="filter-read-year" onchange="renderCatalog()" class="lg:col-span-2 w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-3 py-2.5 text-sm text-zinc-200 focus:outline-none focus:border-emerald-500">
+                            <option value="">Año de lectura (Todos)</option>
                         </select>
-                        <button type="button" id="sort-dir-btn" onclick="toggleSortDir()" title="Descendente (cambiar a ascendente)" class="shrink-0 px-3 rounded-xl bg-library-950/80 border border-white/10 text-zinc-200 hover:text-emerald-400 hover:border-emerald-500/70 transition-all">
+                        <select id="filter-pub-year" onchange="renderCatalog()" class="lg:col-span-2 w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-3 py-2.5 text-sm text-zinc-200 focus:outline-none focus:border-emerald-500">
+                            <option value="">Año de publicación (Todos)</option>
+                        </select>
+                        <select id="filter-author" onchange="renderCatalog()" class="lg:col-span-2 w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-3 py-2.5 text-sm text-zinc-200 focus:outline-none focus:border-emerald-500">
+                            <option value="">Autor/a (Todos)</option>
+                        </select>
+                        <select id="filter-genre" onchange="renderCatalog()" class="lg:col-span-2 w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-3 py-2.5 text-sm text-zinc-200 focus:outline-none focus:border-emerald-500">
+                            <option value="">Género (Todos)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="border-t border-library-700/60 pt-4">
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 mb-2">Ordenar por</p>
+                    <div class="flex gap-2 max-w-md">
+                        <select id="filter-sort" onchange="renderCatalog()" class="flex-1 min-w-0 w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-3 py-2.5 text-sm text-zinc-200 focus:outline-none focus:border-emerald-500">
+                            <option value="read">Fecha de lectura</option>
+                            <option value="year">Año de publicación</option>
+                            <option value="edition">Año de edición</option>
+                            <option value="pages">Cantidad de páginas</option>
+                            <option value="reads">Veces leído</option>
+                            <option value="title">Título</option>
+                            <option value="author">Autor (apellido)</option>
+                        </select>
+                        <button type="button" id="sort-dir-btn" onclick="toggleSortDir()" title="Descendente (cambiar a ascendente)" class="shrink-0 px-3.5 rounded-xl bg-library-950 border border-library-700 text-zinc-200 hover:text-emerald-400 hover:border-emerald-500 transition-all">
                             <i id="sort-dir-icon" class="fa-solid fa-arrow-down-wide-short"></i>
                         </button>
                     </div>
@@ -179,24 +178,34 @@
             </div>
 
             <!-- Estado vacío -->
-            <div id="catalog-empty" class="hidden bg-library-900/60 backdrop-blur-md border border-dashed border-white/15 rounded-2xl p-12 text-center">
-                <div class="w-16 h-16 rounded-2xl bg-library-800/80 border border-white/10 mx-auto flex items-center justify-center text-emerald-400 mb-4 shadow-lg shadow-emerald-500/10">
+            <div id="catalog-empty" class="hidden bg-library-900 border border-dashed border-library-700 rounded-2xl p-12 text-center">
+                <div class="w-16 h-16 rounded-2xl bg-library-800 mx-auto flex items-center justify-center text-zinc-500 mb-4">
                     <i class="fa-solid fa-book text-2xl"></i>
                 </div>
-                <h3 class="font-serif-display text-xl font-bold text-white mb-2">Tu biblioteca está vacía</h3>
+                <h3 class="text-lg font-semibold text-white mb-2">Tu biblioteca está vacía</h3>
                 <p class="text-zinc-400 text-sm max-w-md mx-auto mb-6">Podés buscar un libro directamente para traer portada, páginas y datos automáticamente, o cargarlo a mano.</p>
                 <div class="flex flex-wrap items-center justify-center gap-3">
-                    <button onclick="switchTab('add')" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-library-950 font-semibold text-sm transition-all flex items-center gap-2 shadow-lg shadow-emerald-500/20">
+                    <button onclick="switchTab('add')" class="px-5 py-2.5 rounded-xl bg-library-800 hover:bg-library-700 text-white font-medium text-sm transition-all flex items-center gap-2 border border-library-700">
                         <i class="fa-solid fa-magnifying-glass"></i> Buscar libro
                     </button>
-                    <button onclick="loadDemoBooks()" class="px-5 py-2.5 rounded-xl bg-library-800/80 hover:bg-library-700 text-zinc-200 font-medium text-sm transition-all flex items-center gap-2 border border-white/10">
-                        <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Cargar 3 libros de ejemplo
+                    <button onclick="loadDemoBooks()" class="px-5 py-2.5 rounded-xl bg-library-800 hover:bg-library-700 text-zinc-300 font-medium text-sm transition-all flex items-center gap-2 border border-library-700">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Cargar 3 libros de ejemplo
                     </button>
                 </div>
             </div>
 
+            <!-- Selección múltiple -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <p id="select-count" class="hidden text-sm text-zinc-300"></p>
+                <div class="flex flex-wrap items-center gap-2 ml-auto">
+                    <button id="select-all-btn" onclick="selectAllVisible()" class="hidden px-3 py-2 rounded-xl bg-library-800 hover:bg-library-700 text-zinc-200 text-xs font-medium border border-library-700 transition-all">Seleccionar visibles</button>
+                    <button id="bulk-delete-btn" onclick="deleteSelectedBooks()" class="hidden px-3 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-semibold border border-red-500/20 transition-all"><i class="fa-solid fa-trash mr-1"></i> Eliminar seleccionados</button>
+                    <button id="select-mode-btn" onclick="toggleSelectMode()" class="px-3 py-2 rounded-xl bg-library-900 hover:bg-library-800 text-zinc-300 text-xs font-medium border border-library-700 transition-all"><i class="fa-regular fa-square-check mr-1"></i> Seleccionar varios</button>
+                </div>
+            </div>
+
             <!-- Grilla de libros -->
-            <div id="catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-4 gap-y-6"></div>
+            <div id="catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4"></div>
         </section>
 
         <!-- ==========================================
@@ -205,20 +214,20 @@
         <section id="tab-stats" class="hidden space-y-6">
             <!-- Tarjetas KPI -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bg-library-900/70 backdrop-blur-md border border-white/10 rounded-2xl p-5">
+                <div class="bg-library-900 border border-library-700/60 rounded-2xl p-5">
                     <p class="text-xs font-medium text-zinc-400 uppercase tracking-wider">Libros · Lecturas</p>
-                    <p id="stat-total-books" class="font-serif-display text-3xl font-bold text-white mt-2">0</p>
+                    <p id="stat-total-books" class="text-3xl font-extrabold text-white mt-2">0</p>
                 </div>
-                <div class="bg-library-900/70 backdrop-blur-md border border-white/10 rounded-2xl p-5">
+                <div class="bg-library-900 border border-library-700/60 rounded-2xl p-5">
                     <p class="text-xs font-medium text-zinc-400 uppercase tracking-wider">Páginas Leídas</p>
-                    <p id="stat-total-pages" class="font-serif-display text-3xl font-bold text-emerald-400 mt-2">0</p>
+                    <p id="stat-total-pages" class="text-3xl font-extrabold text-emerald-400 mt-2">0</p>
                     <p id="stat-est-hours" class="text-xs text-zinc-500 mt-1">~0 horas de lectura</p>
                 </div>
-                <div class="bg-library-900/70 backdrop-blur-md border border-white/10 rounded-2xl p-5">
+                <div class="bg-library-900 border border-library-700/60 rounded-2xl p-5">
                     <p class="text-xs font-medium text-zinc-400 uppercase tracking-wider">Promedio por Libro</p>
-                    <p id="stat-avg-pages" class="font-serif-display text-3xl font-bold text-white mt-2">0 págs</p>
+                    <p id="stat-avg-pages" class="text-3xl font-extrabold text-white mt-2">0 págs</p>
                 </div>
-                <div class="bg-library-900/70 backdrop-blur-md border border-white/10 rounded-2xl p-5">
+                <div class="bg-library-900 border border-library-700/60 rounded-2xl p-5">
                     <p class="text-xs font-medium text-zinc-400 uppercase tracking-wider">Extremos</p>
                     <p id="stat-longest" class="text-xs text-zinc-300 mt-2 truncate"><span class="text-zinc-500">Más largo:</span> —</p>
                     <p id="stat-shortest" class="text-xs text-zinc-300 mt-1 truncate"><span class="text-zinc-500">Más corto:</span> —</p>
@@ -227,7 +236,7 @@
 
             <!-- Gráficos -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div class="bg-library-900/70 backdrop-blur-md border border-white/10 rounded-2xl p-5">
+                <div class="bg-library-900 border border-library-700/60 rounded-2xl p-5">
                     <h3 class="text-sm font-semibold text-white mb-4 flex items-center gap-2">
                         <i class="fa-regular fa-calendar text-emerald-400"></i> Libros leídos por año
                     </h3>
@@ -235,7 +244,7 @@
                         <canvas id="chart-read-year"></canvas>
                     </div>
                 </div>
-                <div class="bg-library-900/70 backdrop-blur-md border border-white/10 rounded-2xl p-5">
+                <div class="bg-library-900 border border-library-700/60 rounded-2xl p-5">
                     <h3 class="text-sm font-semibold text-white mb-4 flex items-center gap-2">
                         <i class="fa-solid fa-clock-rotate-left text-emerald-400"></i> Distribución por década de publicación
                     </h3>
@@ -247,15 +256,15 @@
 
             <!-- Géneros, temas y relecturas -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-library-900/70 backdrop-blur-md border border-white/10 rounded-2xl p-5">
+                <div class="bg-library-900 border border-library-700/60 rounded-2xl p-5">
                     <h3 class="text-sm font-semibold text-white mb-4">Géneros literarios</h3>
                     <ul id="rank-genres" class="space-y-2.5 text-sm"></ul>
                 </div>
-                <div class="bg-library-900/70 backdrop-blur-md border border-white/10 rounded-2xl p-5">
+                <div class="bg-library-900 border border-library-700/60 rounded-2xl p-5">
                     <h3 class="text-sm font-semibold text-white mb-4">Mis temas</h3>
                     <ul id="rank-topics" class="space-y-2.5 text-sm"></ul>
                 </div>
-                <div class="bg-library-900/70 backdrop-blur-md border border-white/10 rounded-2xl p-5">
+                <div class="bg-library-900 border border-library-700/60 rounded-2xl p-5">
                     <h3 class="text-sm font-semibold text-white mb-4">Los que más releíste</h3>
                     <ul id="rank-reread" class="space-y-2.5 text-sm"></ul>
                 </div>
@@ -263,15 +272,15 @@
 
             <!-- Rankings (Top Autores, Editoriales, Idiomas) -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-library-900/70 backdrop-blur-md border border-white/10 rounded-2xl p-5">
+                <div class="bg-library-900 border border-library-700/60 rounded-2xl p-5">
                     <h3 class="text-sm font-semibold text-white mb-4">Top Autores / Autoras</h3>
                     <ul id="rank-authors" class="space-y-2.5 text-sm"></ul>
                 </div>
-                <div class="bg-library-900/70 backdrop-blur-md border border-white/10 rounded-2xl p-5">
+                <div class="bg-library-900 border border-library-700/60 rounded-2xl p-5">
                     <h3 class="text-sm font-semibold text-white mb-4">Top Editoriales</h3>
                     <ul id="rank-publishers" class="space-y-2.5 text-sm"></ul>
                 </div>
-                <div class="bg-library-900/70 backdrop-blur-md border border-white/10 rounded-2xl p-5">
+                <div class="bg-library-900 border border-library-700/60 rounded-2xl p-5">
                     <h3 class="text-sm font-semibold text-white mb-4">Idiomas</h3>
                     <ul id="rank-languages" class="space-y-2.5 text-sm"></ul>
                 </div>
@@ -282,17 +291,17 @@
              SECCIÓN 3: BUSCADOR Y CARGA RÁPIDA (OPEN LIBRARY + GOOGLE BOOKS)
         =========================================== -->
         <section id="tab-add" class="hidden max-w-4xl mx-auto space-y-6">
-            <div class="bg-library-900/70 backdrop-blur-md border border-white/10 rounded-2xl p-6 shadow-xl">
-                <h2 class="font-serif-display text-2xl font-bold text-white mb-1">Buscar y agregar libro</h2>
+            <div class="bg-library-900 border border-library-700/60 rounded-2xl p-6 shadow-xl">
+                <h2 class="text-xl font-bold text-white mb-1">Buscar y agregar libro</h2>
                 <p class="text-sm text-zinc-400 mb-5">Consultá gratis por título, autor o ISBN (usa Google Books y Open Library sin necesidad de API Key) o cargalo manualmente.</p>
 
                 <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-4">
                     <div class="sm:col-span-2 relative">
                         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500"></i>
-                        <input type="text" id="book-search-input" onkeydown="if(event.key==='Enter') searchBooksOnline()" placeholder="Ej: Rayuela, Borges, 9788437604947..." class="w-full bg-library-950/80 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500/70">
+                        <input type="text" id="book-search-input" onkeydown="if(event.key==='Enter') searchBooksOnline()" placeholder="Ej: Rayuela, Borges, 9788437604947..." class="w-full bg-library-950 border border-library-700 rounded-xl pl-10 pr-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500">
                     </div>
-                    <input type="date" id="book-read-date" title="Fecha de lectura (opcional)" class="bg-library-950/80 border border-white/10 rounded-xl px-3 py-3 text-sm text-white focus:outline-none focus:border-emerald-500/70">
-                    <button onclick="searchBooksOnline()" class="bg-emerald-500 hover:bg-emerald-600 text-library-950 font-semibold rounded-xl px-5 py-3 text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20">
+                    <input type="date" id="book-read-date" title="Fecha de lectura (opcional)" class="bg-library-950 border border-library-700 rounded-xl px-3 py-3 text-sm text-white focus:outline-none focus:border-emerald-500">
+                    <button onclick="searchBooksOnline()" class="bg-emerald-500 hover:bg-emerald-600 text-library-950 font-semibold rounded-xl px-5 py-3 text-sm transition-all flex items-center justify-center gap-2">
                         <i class="fa-solid fa-search"></i> Buscar
                     </button>
                 </div>
@@ -305,18 +314,18 @@
                 </div>
 
                 <!-- Formulario manual colapsable -->
-                <div id="manual-book-form" class="hidden bg-library-950/80 border border-white/10 rounded-xl p-4 mb-6 space-y-3">
+                <div id="manual-book-form" class="hidden bg-library-950 border border-library-700 rounded-xl p-4 mb-6 space-y-3">
                     <h3 class="text-sm font-semibold text-white">Carga manual de libro</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
-                        <input type="text" id="man-title" placeholder="Título *" class="bg-library-900 border border-white/10 rounded-lg px-3 py-2 text-white">
-                        <input type="text" id="man-authors" placeholder="Autor/es (separados por coma)" class="bg-library-900 border border-white/10 rounded-lg px-3 py-2 text-white">
-                        <input type="number" id="man-year" placeholder="Año de publicación (original)" class="bg-library-900 border border-white/10 rounded-lg px-3 py-2 text-white">
-                        <input type="number" id="man-edition-year" placeholder="Año de edición" class="bg-library-900 border border-white/10 rounded-lg px-3 py-2 text-white">
-                        <input type="number" id="man-pages" placeholder="Cantidad de páginas" class="bg-library-900 border border-white/10 rounded-lg px-3 py-2 text-white">
-                        <input type="text" id="man-publisher" placeholder="Editorial" class="bg-library-900 border border-white/10 rounded-lg px-3 py-2 text-white">
-                        <input type="text" id="man-genres" placeholder="Géneros (ej: Novela, Ciencia ficción)" class="bg-library-900 border border-white/10 rounded-lg px-3 py-2 text-white">
-                        <input type="text" id="man-cover-url" placeholder="URL de portada (opcional)" class="sm:col-span-2 bg-library-900 border border-white/10 rounded-lg px-3 py-2 text-white">
-                        <label class="cursor-pointer bg-library-900 hover:bg-library-800 border border-white/10 rounded-lg px-3 py-2 text-zinc-300 flex items-center justify-center gap-2 text-xs">
+                        <input type="text" id="man-title" placeholder="Título *" class="bg-library-900 border border-library-700 rounded-lg px-3 py-2 text-white">
+                        <input type="text" id="man-authors" placeholder="Autor/es (separados por coma)" class="bg-library-900 border border-library-700 rounded-lg px-3 py-2 text-white">
+                        <input type="number" id="man-year" placeholder="Año de publicación (original)" class="bg-library-900 border border-library-700 rounded-lg px-3 py-2 text-white">
+                        <input type="number" id="man-edition-year" placeholder="Año de edición" class="bg-library-900 border border-library-700 rounded-lg px-3 py-2 text-white">
+                        <input type="number" id="man-pages" placeholder="Cantidad de páginas" class="bg-library-900 border border-library-700 rounded-lg px-3 py-2 text-white">
+                        <input type="text" id="man-publisher" placeholder="Editorial" class="bg-library-900 border border-library-700 rounded-lg px-3 py-2 text-white">
+                        <input type="text" id="man-genres" placeholder="Géneros (ej: Novela, Ciencia ficción)" class="bg-library-900 border border-library-700 rounded-lg px-3 py-2 text-white">
+                        <input type="text" id="man-cover-url" placeholder="URL de portada (opcional)" class="sm:col-span-2 bg-library-900 border border-library-700 rounded-lg px-3 py-2 text-white">
+                        <label class="cursor-pointer bg-library-900 hover:bg-library-800 border border-library-700 rounded-lg px-3 py-2 text-zinc-300 flex items-center justify-center gap-2 text-xs">
                             <i class="fa-solid fa-camera text-emerald-400"></i>
                             <span id="man-cover-file-label">Subir foto de portada</span>
                             <input type="file" id="man-cover-file" accept="image/*" class="hidden" onchange="handleManualCoverFile(event)">
@@ -331,13 +340,13 @@
             </div>
         </section>
 
-    </main>
+            </main>
 
     <!-- Modal: Configuración Sincronización con Celular -->
-    <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-library-900/95 backdrop-blur-xl border border-white/10 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+    <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-library-900 border border-library-700 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between">
-                <h3 class="font-serif-display text-xl font-bold text-white">Sincronización y Opciones</h3>
+                <h3 class="text-lg font-bold text-white">Sincronización y Opciones</h3>
                 <button onclick="closeSettingsModal()" class="text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <div class="space-y-2">
@@ -346,35 +355,35 @@
                     Podés usar el <strong>mismo token de GitHub</strong> (con permiso <code>gist</code>) que en CineArchivo. Los libros se guardan en un gist privado separado llamado <code>LibroArchivo (datos)</code>.
                 </p>
                 <div class="flex gap-2">
-                    <input type="password" id="gh-token-input" placeholder="Pegá tu token de GitHub" class="flex-1 bg-library-950/80 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500/70">
+                    <input type="password" id="gh-token-input" placeholder="Pegá tu token de GitHub" class="flex-1 bg-library-950 border border-library-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500">
                     <button onclick="saveGitHubToken()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-library-950 text-sm font-semibold">Conectar</button>
                 </div>
                 <p id="cloud-msg" class="text-xs text-zinc-400 pt-1">Sin sincronizar.</p>
             </div>
-            <div class="space-y-2 pt-3 border-t border-white/10">
+            <div class="space-y-2 pt-3 border-t border-library-700/60">
                 <label class="block text-xs font-medium text-zinc-300">Respaldo de datos (JSON)</label>
                 <div class="flex gap-2">
-                    <button onclick="exportJSON()" class="px-4 py-2 rounded-xl bg-library-800 hover:bg-library-700 text-zinc-200 text-xs font-medium border border-white/10 transition-all flex items-center gap-2">
+                    <button onclick="exportJSON()" class="px-4 py-2 rounded-xl bg-library-800 hover:bg-library-700 text-zinc-200 text-xs font-medium border border-library-700 transition-all flex items-center gap-2">
                         <i class="fa-solid fa-download"></i> Exportar JSON
                     </button>
-                    <label class="cursor-pointer px-4 py-2 rounded-xl bg-library-800 hover:bg-library-700 text-zinc-200 text-xs font-medium border border-white/10 transition-all flex items-center gap-2">
+                    <label class="cursor-pointer px-4 py-2 rounded-xl bg-library-800 hover:bg-library-700 text-zinc-200 text-xs font-medium border border-library-700 transition-all flex items-center gap-2">
                         <i class="fa-solid fa-upload"></i> Importar JSON
                         <input type="file" accept=".json" class="hidden" onchange="importJSON(event)">
                     </label>
                 </div>
             </div>
-            <div class="flex justify-between items-center pt-3 border-t border-white/10">
+            <div class="flex justify-between items-center pt-3 border-t border-library-700/60">
                 <button onclick="forceCloudSync()" class="text-xs text-emerald-400 hover:underline flex items-center gap-1.5">
                     <i class="fa-solid fa-rotate"></i> Forzar sincronización ahora
                 </button>
-                <button onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl bg-library-800 text-zinc-300 text-sm font-medium border border-white/10">Cerrar</button>
+                <button onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl bg-library-800 text-zinc-300 text-sm font-medium">Cerrar</button>
             </div>
         </div>
     </div>
 
     <!-- Modal: Detalle de Libro -->
     <div id="book-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-        <div id="book-modal-content" class="bg-library-900/95 backdrop-blur-xl border border-white/10 rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl my-8 relative"></div>
+        <div id="book-modal-content" class="bg-library-900 border border-library-700 rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl my-8"></div>
     </div>
 
     <!-- Manifiesto PWA dinámico para instalar como App -->
@@ -613,7 +622,7 @@
                 }
 
                 box.innerHTML = list.map(url => `
-                    <button type="button" onclick="setBookCover('${b.id}', '${url.replace(/'/g, "\\'")}')" class="group relative aspect-[2/3] rounded-lg overflow-hidden border border-white/10 hover:border-emerald-400 bg-library-900 transition-all">
+                    <button type="button" onclick="setBookCover('${b.id}', '${url.replace(/'/g, "\\'")}')" class="group relative aspect-[2/3] rounded-lg overflow-hidden border border-library-700 hover:border-emerald-400 bg-library-900 transition-all">
                         <img src="${url}" onerror="this.parentElement.remove()" class="w-full h-full object-cover group-hover:scale-105 transition-transform">
                         <span class="absolute inset-x-0 bottom-0 bg-black/80 text-[10px] text-emerald-300 py-0.5 text-center opacity-0 group-hover:opacity-100 transition-opacity">Elegir</span>
                     </button>
@@ -795,7 +804,7 @@
                 const active = btn.dataset.tab === tabId;
                 btn.className = active
                     ? 'tab-btn-mob shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-library-800 text-white'
-                    : 'tab-btn-mob shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 bg-library-900/70 border border-white/5';
+                    : 'tab-btn-mob shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 bg-library-900';
             });
 
             if (tabId === 'stats') renderStats();
@@ -895,10 +904,10 @@
                 (b.genres || []).forEach(g => genres.add(g));
             });
 
-            fillSelect('filter-read-year', 'Año lectura', [...readYears].sort().reverse());
-            fillSelect('filter-pub-year', 'Publicación', [...pubYears].sort().reverse());
-            fillSelect('filter-author', 'Autor/a', [...authors].sort());
-            fillSelect('filter-genre', 'Género', [...genres].sort());
+            fillSelect('filter-read-year', 'Año lectura (Todos)', [...readYears].sort().reverse());
+            fillSelect('filter-pub-year', 'Año publicación (Todos)', [...pubYears].sort().reverse());
+            fillSelect('filter-author', 'Autor/a (Todos)', [...authors].sort());
+            fillSelect('filter-genre', 'Género (Todos)', [...genres].sort());
         }
 
         function fillSelect(id, defaultLabel, items) {
@@ -928,7 +937,57 @@
             renderCatalog();
         }
 
+        // ---------- Selección múltiple ----------
+        let selectMode = false;
+        const selectedIds = new Set();
+
+        function toggleSelectMode() {
+            selectMode = !selectMode;
+            if (!selectMode) selectedIds.clear();
+            renderCatalog();
+        }
+
+        function cardClick(id) {
+            if (!selectMode) return openBookModal(id);
+            if (selectedIds.has(id)) selectedIds.delete(id);
+            else selectedIds.add(id);
+            renderCatalog();
+        }
+
+        function selectAllVisible() {
+            document.querySelectorAll('#catalog-grid article').forEach(a => selectedIds.add(a.dataset.id));
+            renderCatalog();
+        }
+
+        function deleteSelectedBooks() {
+            const n = selectedIds.size;
+            if (!n) return showToast('Seleccioná al menos un libro.', 'warning');
+            if (!confirm(`¿Eliminar ${n} libro(s) de la biblioteca? No se puede deshacer.`)) return;
+            books = books.filter(b => !selectedIds.has(b.id));
+            selectedIds.clear();
+            selectMode = false;
+            updateBadges();
+            renderCatalog();
+            showToast(`${n} libro(s) eliminados.`, 'info');
+        }
+
+        function updateSelectBar() {
+            const hasBooks = books.length > 0;
+            const count = selectedIds.size;
+            document.getElementById('select-mode-btn').classList.toggle('hidden', !hasBooks);
+            document.getElementById('select-mode-btn').innerHTML = selectMode
+                ? '<i class="fa-solid fa-xmark mr-1"></i> Cancelar selección'
+                : '<i class="fa-regular fa-square-check mr-1"></i> Seleccionar varios';
+            document.getElementById('select-all-btn').classList.toggle('hidden', !selectMode);
+            document.getElementById('bulk-delete-btn').classList.toggle('hidden', !(selectMode && count));
+            const label = document.getElementById('select-count');
+            label.classList.toggle('hidden', !selectMode);
+            label.textContent = `${count} seleccionado(s)`;
+        }
+
         function renderCatalog() {
+            for (const id of [...selectedIds]) if (!books.some(b => b.id === id)) selectedIds.delete(id);
+            updateSelectBar();
             const emptyBox = document.getElementById('catalog-empty');
             const grid = document.getElementById('catalog-grid');
 
@@ -978,21 +1037,19 @@
             });
 
             grid.innerHTML = filtered.map(b => `
-                <article onclick="openBookModal('${b.id}')" class="group cursor-pointer flex flex-col">
-                    <div class="relative aspect-[2/3] rounded-xl overflow-hidden bg-library-900 shadow-lg shadow-black/50 ring-1 ring-white/10 group-hover:ring-emerald-400/60 group-hover:shadow-emerald-500/15 transition-all duration-300 group-hover:-translate-y-1.5">
-                        <img src="${b.cover || PLACEHOLDER_COVER}" onerror="this.src='${PLACEHOLDER_COVER}'" alt="${b.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <!-- Degradado inferior para que el texto flotante se lea siempre -->
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 opacity-90"></div>
-                        <!-- Efecto de lomo de libro en el borde izquierdo -->
-                        <div class="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-r from-black/45 to-transparent pointer-events-none"></div>
-
-                        ${b.year ? `<span class="absolute top-2 left-2 bg-black/60 backdrop-blur-md text-white/90 text-[10px] font-medium px-2 py-0.5 rounded-full ring-1 ring-white/10">${b.year}</span>` : ''}
-                        ${datesOf(b).length > 1 ? `<span class="absolute top-2 right-2 bg-emerald-500/90 text-library-950 text-[10px] font-bold px-1.5 py-0.5 rounded-full" title="Releído">${datesOf(b).length}x</span>` : ''}
-                        ${b.pages ? `<span class="absolute bottom-2 right-2 text-emerald-300 text-[10px] font-semibold drop-shadow">${b.pages} págs</span>` : ''}
+                <article data-id="${b.id}" onclick="cardClick('${b.id}')" class="group cursor-pointer bg-library-900 border border-library-700/60 rounded-2xl overflow-hidden hover:border-emerald-500/60 transition-all hover:-translate-y-1 shadow-md flex flex-col ${selectedIds.has(b.id) ? 'ring-2 ring-emerald-500' : ''}">
+                    <div class="relative aspect-[2/3] bg-library-950 overflow-hidden">
+                        <img src="${b.cover || PLACEHOLDER_COVER}" onerror="this.src='${PLACEHOLDER_COVER}'" alt="${b.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        ${selectMode ? `<span class="absolute top-2 right-2 z-10 w-6 h-6 rounded-md border-2 flex items-center justify-center ${selectedIds.has(b.id) ? 'bg-emerald-500 border-emerald-500 text-library-950' : 'bg-black/60 border-zinc-300 text-transparent'}"><i class="fa-solid fa-check text-xs"></i></span>` : ''}
+                        ${b.year ? `<span class="absolute top-2 left-2 bg-black/75 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-0.5 rounded-md">${b.year}</span>` : ''}
+                        ${b.pages ? `<span class="absolute bottom-2 right-2 bg-black/75 backdrop-blur-sm text-emerald-400 text-[10px] font-semibold px-2 py-0.5 rounded-md">${b.pages} págs</span>` : ''}
                     </div>
-                    <div class="pt-2.5 px-0.5">
-                        <h3 class="text-xs font-semibold text-zinc-100 line-clamp-2 leading-snug group-hover:text-emerald-300 transition-colors">${b.title}</h3>
-                        <p class="text-[11px] text-zinc-400 mt-0.5 truncate">${(b.authors || []).join(', ') || 'Autor desconocido'}</p>
+                    <div class="p-3 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xs font-semibold text-white line-clamp-2 leading-snug">${b.title}</h3>
+                            <p class="text-[11px] text-zinc-400 mt-0.5 truncate">${(b.authors || []).join(', ') || 'Autor desconocido'}</p>
+                        </div>
+                        <p class="text-[10px] text-zinc-500 mt-1.5 truncate">${datesOf(b).length ? (datesOf(b).length > 1 ? datesOf(b).length + ' veces · ' : '') + 'última: ' + b.readDate : 'Sin fecha'}</p>
                     </div>
                 </article>
             `).join('');
@@ -1001,92 +1058,83 @@
         function openBookModal(id) {
             const b = books.find(item => item.id === id);
             if (!b) return;
-            const readChips = datesOf(b).map((d, i) => `<span class="inline-flex items-center gap-1 bg-library-800 border border-white/10 px-2 py-0.5 rounded-lg text-xs text-zinc-200">${d}<button onclick="removeReading('${b.id}', ${i})" class="text-red-400 hover:text-red-300" title="Quitar lectura">×</button></span>`).join('') || '<span class="text-xs text-zinc-500">Sin lecturas</span>';
+            const readChips = datesOf(b).map((d, i) => `<span class="inline-flex items-center gap-1 bg-library-800 border border-library-700 px-2 py-0.5 rounded-lg text-xs text-zinc-200">${d}<button onclick="removeReading('${b.id}', ${i})" class="text-red-400 hover:text-red-300" title="Quitar lectura">×</button></span>`).join('') || '<span class="text-xs text-zinc-500">Sin lecturas</span>';
             const genreChips = (b.genres || []).map(g => `<span class="bg-library-800 px-2 py-0.5 rounded-lg text-xs text-zinc-200">${g}</span>`).join('') || '<span class="text-xs text-zinc-500">Sin géneros</span>';
             const topicChips = (b.topics || []).map((t, i) => `<span class="inline-flex items-center gap-1 bg-emerald-500/15 text-emerald-300 px-2 py-0.5 rounded-lg text-xs">${t}<button onclick="removeTopic('${b.id}', ${i})" class="hover:text-white" title="Quitar">×</button></span>`).join('') || '<span class="text-xs text-zinc-500">Sin temas</span>';
             const authors = (b.authors || []).join(', ') || 'No especificado';
-            const coverSrc = b.cover || PLACEHOLDER_COVER;
 
             document.getElementById('book-modal-content').innerHTML = `
-                <div class="relative overflow-hidden">
-                    <!-- Fondo ambiental difuminado con la portada -->
-                    <div class="pointer-events-none absolute inset-x-0 top-0 h-56 overflow-hidden">
-                        <img src="${coverSrc}" onerror="this.style.display='none'" alt="" class="w-full h-full object-cover scale-110 blur-2xl opacity-20">
-                        <div class="absolute inset-0 bg-gradient-to-b from-library-900/40 via-library-900/80 to-library-900"></div>
+                <div class="flex flex-col sm:flex-row">
+                    <div class="sm:w-1/3 bg-library-950 shrink-0 flex flex-col">
+                        <div class="relative w-full max-w-[260px] mx-auto aspect-[2/3] bg-library-900 overflow-hidden mt-4 rounded-lg"><img src="${b.cover || PLACEHOLDER_COVER}" onerror="this.src='${PLACEHOLDER_COVER}'" class="absolute inset-0 w-full h-full object-cover"></div>
+                        <div class="p-3 bg-library-950 border-t border-library-800 space-y-2">
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <button type="button" onclick="searchCoversForBook('${b.id}')" class="px-2 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-[11px] font-medium border border-emerald-500/30 flex items-center justify-center gap-1">
+                                    <i class="fa-solid fa-magnifying-glass"></i> Buscar tapa
+                                </button>
+                                <label class="cursor-pointer px-2 py-1.5 rounded-lg bg-library-800 hover:bg-library-700 text-zinc-200 text-[11px] font-medium border border-library-700 flex items-center justify-center gap-1">
+                                    <i class="fa-solid fa-camera"></i> Subir foto
+                                    <input type="file" accept="image/*" class="hidden" onchange="handleModalCoverFile('${b.id}', event)">
+                                </label>
+                            </div>
+                            <div class="flex gap-1">
+                                <input type="text" id="modal-cover-url-${b.id}" placeholder="Pegar URL de tapa..." class="flex-1 min-w-0 bg-library-900 border border-library-700 rounded-lg px-2 py-1 text-[11px] text-white">
+                                <button type="button" onclick="applyCoverUrlFromModal('${b.id}')" class="px-2 py-1 rounded-lg bg-library-800 hover:bg-library-700 text-zinc-200 text-[11px] border border-library-700" title="Aplicar URL">OK</button>
+                            </div>
+                        </div>
                     </div>
-
-                    <div class="relative flex flex-col sm:flex-row">
-                        <div class="sm:w-1/3 bg-library-950/60 shrink-0 flex flex-col">
-                            <img src="${coverSrc}" onerror="this.src='${PLACEHOLDER_COVER}'" class="w-full flex-1 object-cover max-h-80 sm:max-h-full">
-                            <div class="p-3 bg-library-950/90 border-t border-white/10 space-y-2">
-                                <div class="grid grid-cols-2 gap-1.5">
-                                    <button type="button" onclick="searchCoversForBook('${b.id}')" class="px-2 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-[11px] font-medium border border-emerald-500/30 flex items-center justify-center gap-1">
-                                        <i class="fa-solid fa-magnifying-glass"></i> Buscar tapa
-                                    </button>
-                                    <label class="cursor-pointer px-2 py-1.5 rounded-lg bg-library-800 hover:bg-library-700 text-zinc-200 text-[11px] font-medium border border-white/10 flex items-center justify-center gap-1">
-                                        <i class="fa-solid fa-camera"></i> Subir foto
-                                        <input type="file" accept="image/*" class="hidden" onchange="handleModalCoverFile('${b.id}', event)">
-                                    </label>
+                    <div class="p-6 flex-1 space-y-4">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <h2 class="text-2xl font-bold text-white">${b.title}</h2>
+                                <p class="text-sm text-zinc-400">${authors} · Publicado ${b.year || 'S/A'}${b.editionYear ? ' · Edición ' + b.editionYear : ''} · ${b.pages || '?'} págs · ${(b.language || '—').toUpperCase()}</p>
+                            </div>
+                            <button onclick="closeBookModal()" class="text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+                        </div>
+                        <div id="cover-search-results-${b.id}" class="hidden grid grid-cols-4 sm:grid-cols-5 gap-2 bg-library-950 p-3 rounded-xl border border-emerald-500/30"></div>
+                        <p class="text-sm text-zinc-300 leading-relaxed max-h-28 overflow-y-auto">${b.overview || 'Sin sinopsis disponible.'}</p>
+                        <div class="grid grid-cols-2 gap-3 text-xs bg-library-950 p-3.5 rounded-xl border border-library-700/60">
+                            <div><span class="text-zinc-500 block">Editorial</span><span class="text-white font-medium">${b.publisher || 'No especificada'}</span></div>
+                            <div><span class="text-zinc-500 block">ISBN</span><span class="text-white font-medium">${b.isbn || 'No registrado'}</span></div>
+                            <div><span class="text-zinc-500 block">Lecturas</span><span class="text-emerald-400 font-medium">${datesOf(b).length ? datesOf(b).length + (datesOf(b).length > 1 ? ' veces' : ' vez') + ' · última ' + b.readDate : 'No registrada'}</span></div>
+                            <div><span class="text-zinc-500 block">Páginas</span><span class="text-white font-medium">${b.pages ? b.pages + ' páginas' : 'Sin dato'}</span></div>
+                        </div>
+                        <div class="space-y-4 bg-library-950 p-3.5 rounded-xl border border-library-700/60">
+                            <div>
+                                <span class="text-xs text-zinc-500 block mb-2">Fechas de lectura</span>
+                                <div class="flex flex-wrap gap-1.5">${readChips}</div>
+                                <div class="flex flex-wrap items-center gap-2 mt-2">
+                                    <input type="date" id="new-read-date" value="${todayISO()}" class="bg-library-900 border border-library-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                                    <button onclick="addReading('${b.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-library-950 text-xs font-semibold">+ Agregar lectura</button>
                                 </div>
-                                <div class="flex gap-1">
-                                    <input type="text" id="modal-cover-url-${b.id}" placeholder="Pegar URL de tapa..." class="flex-1 min-w-0 bg-library-900 border border-white/10 rounded-lg px-2 py-1 text-[11px] text-white">
-                                    <button type="button" onclick="applyCoverUrlFromModal('${b.id}')" class="px-2 py-1 rounded-lg bg-library-800 hover:bg-library-700 text-zinc-200 text-[11px] border border-white/10" title="Aplicar URL">OK</button>
+                            </div>
+                            <div>
+                                <span class="text-xs text-zinc-500 block mb-2">Géneros</span>
+                                <div class="flex flex-wrap gap-1.5">${genreChips}</div>
+                            </div>
+                            <div>
+                                <span class="text-xs text-zinc-500 block mb-2">Mis temas / etiquetas</span>
+                                <div class="flex flex-wrap gap-1.5">${topicChips}</div>
+                                <div class="flex flex-wrap items-center gap-2 mt-2">
+                                    <input type="text" id="new-topic-${b.id}" placeholder="Ej: filosofía, viajes, historia" class="flex-1 min-w-[180px] bg-library-900 border border-library-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                                    <button onclick="addTopic('${b.id}')" class="px-3 py-1.5 rounded-lg bg-library-800 text-white text-xs font-medium border border-library-700">+ Tema</button>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="text-xs text-zinc-500 block mb-1.5">Notas o citas personales</span>
+                                <textarea id="book-notes-${b.id}" rows="2" placeholder="Escribí una reflexión o cita favorita..." class="w-full bg-library-900 border border-library-700 rounded-lg px-2.5 py-1.5 text-xs text-white">${b.notes || ''}</textarea>
+                                <div class="flex justify-end mt-1.5">
+                                    <button onclick="updateBookNotes('${b.id}')" class="px-3 py-1 rounded-lg bg-library-800 hover:bg-library-700 text-zinc-200 text-xs border border-library-700">Guardar nota</button>
                                 </div>
                             </div>
                         </div>
-                        <div class="p-6 flex-1 space-y-4">
-                            <div class="flex items-start justify-between gap-4">
-                                <div>
-                                    <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-white leading-tight">${b.title}</h2>
-                                    <p class="text-sm text-zinc-300 mt-1">${authors} · Publicado ${b.year || 'S/A'}${b.editionYear ? ' · Edición ' + b.editionYear : ''} · ${b.pages || '?'} págs · ${(b.language || '—').toUpperCase()}</p>
-                                </div>
-                                <button onclick="closeBookModal()" class="text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
-                            </div>
-                            <div id="cover-search-results-${b.id}" class="hidden grid grid-cols-4 sm:grid-cols-5 gap-2 bg-library-950/80 p-3 rounded-xl border border-emerald-500/30"></div>
-                            <p class="text-sm text-zinc-300 leading-relaxed max-h-28 overflow-y-auto">${b.overview || 'Sin sinopsis disponible.'}</p>
-                            <div class="grid grid-cols-2 gap-3 text-xs bg-library-950/70 p-3.5 rounded-xl border border-white/10">
-                                <div><span class="text-zinc-500 block">Editorial</span><span class="text-white font-medium">${b.publisher || 'No especificada'}</span></div>
-                                <div><span class="text-zinc-500 block">ISBN</span><span class="text-white font-medium">${b.isbn || 'No registrado'}</span></div>
-                                <div><span class="text-zinc-500 block">Lecturas</span><span class="text-emerald-400 font-medium">${datesOf(b).length ? datesOf(b).length + (datesOf(b).length > 1 ? ' veces' : ' vez') + ' · última ' + b.readDate : 'No registrada'}</span></div>
-                                <div><span class="text-zinc-500 block">Páginas</span><span class="text-white font-medium">${b.pages ? b.pages + ' páginas' : 'Sin dato'}</span></div>
-                            </div>
-                            <div class="space-y-4 bg-library-950/70 p-3.5 rounded-xl border border-white/10">
-                                <div>
-                                    <span class="text-xs text-zinc-500 block mb-2">Fechas de lectura</span>
-                                    <div class="flex flex-wrap gap-1.5">${readChips}</div>
-                                    <div class="flex flex-wrap items-center gap-2 mt-2">
-                                        <input type="date" id="new-read-date" value="${todayISO()}" class="bg-library-900 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white">
-                                        <button onclick="addReading('${b.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-library-950 text-xs font-semibold">+ Agregar lectura</button>
-                                    </div>
-                                </div>
-                                <div>
-                                    <span class="text-xs text-zinc-500 block mb-2">Géneros</span>
-                                    <div class="flex flex-wrap gap-1.5">${genreChips}</div>
-                                </div>
-                                <div>
-                                    <span class="text-xs text-zinc-500 block mb-2">Mis temas / etiquetas</span>
-                                    <div class="flex flex-wrap gap-1.5">${topicChips}</div>
-                                    <div class="flex flex-wrap items-center gap-2 mt-2">
-                                        <input type="text" id="new-topic-${b.id}" placeholder="Ej: filosofía, viajes, historia" class="flex-1 min-w-[180px] bg-library-900 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white">
-                                        <button onclick="addTopic('${b.id}')" class="px-3 py-1.5 rounded-lg bg-library-800 text-white text-xs font-medium border border-white/10">+ Tema</button>
-                                    </div>
-                                </div>
-                                <div>
-                                    <span class="text-xs text-zinc-500 block mb-1.5">Notas o citas personales</span>
-                                    <textarea id="book-notes-${b.id}" rows="2" placeholder="Escribí una reflexión o cita favorita..." class="w-full bg-library-900 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white">${b.notes || ''}</textarea>
-                                    <div class="flex justify-end mt-1.5">
-                                        <button onclick="updateBookNotes('${b.id}')" class="px-3 py-1 rounded-lg bg-library-800 hover:bg-library-700 text-zinc-200 text-xs border border-white/10">Guardar nota</button>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="flex justify-end gap-2 pt-2">
-                                <button onclick="openEditBookModal('${b.id}')" class="px-4 py-2 rounded-xl bg-library-800 hover:bg-library-700 text-zinc-200 text-xs font-semibold border border-white/10 transition-all">
-                                    <i class="fa-solid fa-pen mr-1"></i> Editar datos
-                                </button>
-                                <button onclick="deleteBook('${b.id}')" class="px-4 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-semibold border border-red-500/20 transition-all">
-                                    <i class="fa-solid fa-trash mr-1"></i> Eliminar de la biblioteca
-                                </button>
-                            </div>
+                        <div class="flex justify-end gap-2 pt-2">
+                            <button onclick="openEditBookModal('${b.id}')" class="px-4 py-2 rounded-xl bg-library-800 hover:bg-library-700 text-zinc-200 text-xs font-semibold border border-library-700 transition-all">
+                                <i class="fa-solid fa-pen mr-1"></i> Editar datos
+                            </button>
+                            <button onclick="deleteBook('${b.id}')" class="px-4 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-semibold border border-red-500/20 transition-all">
+                                <i class="fa-solid fa-trash mr-1"></i> Eliminar de la biblioteca
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -1107,12 +1155,12 @@
             const b = books.find(x => x.id === id);
             if (!b) return;
             const field = (label, inputHtml) => `<label class="block"><span class="text-xs text-zinc-500 block mb-1">${label}</span>${inputHtml}</label>`;
-            const inputCls = 'w-full bg-library-950/80 border border-white/10 rounded-lg px-2.5 py-2 text-sm text-white focus:outline-none focus:border-emerald-500/70';
+            const inputCls = 'w-full bg-library-950 border border-library-700 rounded-lg px-2.5 py-2 text-sm text-white focus:outline-none focus:border-emerald-500';
 
             document.getElementById('book-modal-content').innerHTML = `
                 <div class="p-6 space-y-4">
                     <div class="flex items-center justify-between">
-                        <h2 class="font-serif-display text-xl font-bold text-white">Editar datos del libro</h2>
+                        <h2 class="text-xl font-bold text-white">Editar datos del libro</h2>
                         <button onclick="openBookModal('${b.id}')" class="text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1128,7 +1176,7 @@
                     </div>
                     ${field('Sinopsis', `<textarea id="edit-overview" rows="4" class="${inputCls}">${escAttr(b.overview || '')}</textarea>`)}
                     <div class="flex justify-end gap-2 pt-2">
-                        <button onclick="openBookModal('${b.id}')" class="px-4 py-2 rounded-xl bg-library-800 text-zinc-300 text-sm font-medium border border-white/10">Cancelar</button>
+                        <button onclick="openBookModal('${b.id}')" class="px-4 py-2 rounded-xl bg-library-800 text-zinc-300 text-sm font-medium border border-library-700">Cancelar</button>
                         <button onclick="saveBookEdits('${b.id}')" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-library-950 text-sm font-semibold">Guardar cambios</button>
                     </div>
                 </div>
@@ -1400,7 +1448,7 @@
                     return;
                 }
                 resultsBox.innerHTML = lastSearchResults.map((r, idx) => `
-                    <div class="bg-library-950/80 border border-white/10 rounded-xl p-3 flex gap-3 hover:border-emerald-500/50 transition-all">
+                    <div class="bg-library-950 border border-library-700/70 rounded-xl p-3 flex gap-3 hover:border-emerald-500/50 transition-all">
                         <img src="${r.cover}" onerror="this.src='${PLACEHOLDER_COVER}'" class="w-16 h-24 object-cover rounded-lg shrink-0 bg-library-900">
                         <div class="flex-1 flex flex-col justify-between min-w-0">
                             <div>
