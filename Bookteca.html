@@ -317,13 +317,20 @@
                 <div id="manual-book-form" class="hidden bg-library-950 border border-library-700 rounded-xl p-4 mb-6 space-y-3">
                     <h3 class="text-sm font-semibold text-white">Carga manual de libro</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
-                        <input type="text" id="man-title" placeholder="Título *" class="bg-library-900 border border-library-700 rounded-lg px-3 py-2 text-white">
+                        <input type="text" id="man-title" placeholder="Título en español *" class="bg-library-900 border border-library-700 rounded-lg px-3 py-2 text-white">
+                        <input type="text" id="man-original-title" placeholder="Título original" class="bg-library-900 border border-library-700 rounded-lg px-3 py-2 text-white">
                         <input type="text" id="man-authors" placeholder="Autor/es (separados por coma)" class="bg-library-900 border border-library-700 rounded-lg px-3 py-2 text-white">
                         <input type="number" id="man-year" placeholder="Año de publicación (original)" class="bg-library-900 border border-library-700 rounded-lg px-3 py-2 text-white">
                         <input type="number" id="man-edition-year" placeholder="Año de edición" class="bg-library-900 border border-library-700 rounded-lg px-3 py-2 text-white">
                         <input type="number" id="man-pages" placeholder="Cantidad de páginas" class="bg-library-900 border border-library-700 rounded-lg px-3 py-2 text-white">
                         <input type="text" id="man-publisher" placeholder="Editorial" class="bg-library-900 border border-library-700 rounded-lg px-3 py-2 text-white">
                         <input type="text" id="man-genres" placeholder="Géneros (ej: Novela, Ciencia ficción)" class="bg-library-900 border border-library-700 rounded-lg px-3 py-2 text-white">
+                        <div class="flex gap-2">
+                            <input type="text" id="man-isbn" placeholder="ISBN (opcional)" class="flex-1 min-w-0 bg-library-900 border border-library-700 rounded-lg px-3 py-2 text-white">
+                            <button type="button" onclick="fillBookFromISBN()" class="shrink-0 px-3 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-medium">Completar</button>
+                        </div>
+                        <input type="text" id="man-language" placeholder="Idioma (ej: es, en)" class="bg-library-900 border border-library-700 rounded-lg px-3 py-2 text-white">
+                        <textarea id="man-overview" rows="2" placeholder="Sinopsis (opcional)" class="sm:col-span-2 lg:col-span-3 bg-library-900 border border-library-700 rounded-lg px-3 py-2 text-white"></textarea>
                         <input type="text" id="man-cover-url" placeholder="URL de portada (opcional)" class="sm:col-span-2 bg-library-900 border border-library-700 rounded-lg px-3 py-2 text-white">
                         <label class="cursor-pointer bg-library-900 hover:bg-library-800 border border-library-700 rounded-lg px-3 py-2 text-zinc-300 flex items-center justify-center gap-2 text-xs">
                             <i class="fa-solid fa-camera text-emerald-400"></i>
@@ -1013,6 +1020,7 @@
                 if (q) {
                     const haystack = [
                         b.title,
+                        b.originalTitle,
                         b.isbn,
                         b.publisher,
                         ...(b.authors || []),
@@ -1086,7 +1094,7 @@
                     <div class="p-6 flex-1 space-y-4">
                         <div class="flex items-start justify-between gap-4">
                             <div>
-                                <h2 class="text-2xl font-bold text-white">${b.title}</h2>
+                                <h2 class="text-2xl font-bold text-white">${b.title}</h2>${b.originalTitle && b.originalTitle !== b.title ? `<p class="text-sm text-zinc-500 italic">${b.originalTitle}</p>` : ''}
                                 <p class="text-sm text-zinc-400">${authors} · Publicado ${b.year || 'S/A'}${b.editionYear ? ' · Edición ' + b.editionYear : ''} · ${b.pages || '?'} págs · ${(b.language || '—').toUpperCase()}</p>
                             </div>
                             <button onclick="closeBookModal()" class="text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
@@ -1164,7 +1172,8 @@
                         <button onclick="openBookModal('${b.id}')" class="text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        ${field('Título *', `<input id="edit-title" type="text" class="${inputCls}" value="${escAttr(b.title)}">`)}
+                        ${field('Título en español *', `<input id="edit-title" type="text" class="${inputCls}" value="${escAttr(b.title)}">`)}
+                        ${field('Título original', `<input id="edit-original-title" type="text" class="${inputCls}" value="${escAttr(b.originalTitle || '')}">`)}
                         ${field('Autor/es (separados por coma)', `<input id="edit-authors" type="text" class="${inputCls}" value="${escAttr((b.authors || []).join(', '))}">`)}
                         ${field('Año de publicación (original)', `<input id="edit-year" type="number" class="${inputCls}" value="${escAttr(b.year || '')}">`)}
                         ${field('Año de edición', `<input id="edit-edition-year" type="number" class="${inputCls}" value="${escAttr(b.editionYear || '')}">`)}
@@ -1195,6 +1204,7 @@
             const pages = Number(document.getElementById('edit-pages').value) || 0;
 
             b.title = title;
+            b.originalTitle = document.getElementById('edit-original-title').value.trim();
             b.authors = authors;
             b.year = year;
             b.editionYear = Number(document.getElementById('edit-edition-year').value) || null;
@@ -1500,8 +1510,60 @@
             document.getElementById('manual-book-form').classList.toggle('hidden');
         }
 
+        // Completa el formulario manual con datos de Open Library y Google Books (solo campos vacíos)
+        async function fillBookFromISBN() {
+            const raw = document.getElementById('man-isbn').value.replace(/[^0-9Xx]/g, '');
+            if (raw.length !== 10 && raw.length !== 13) return showToast('El ISBN debe tener 10 o 13 dígitos.', 'warning');
+            showToast('Buscando datos del ISBN...', 'info');
+
+            let ol = null, gb = null;
+            try {
+                const r = await fetch(`https://openlibrary.org/api/books?bibkeys=ISBN:${raw}&jscmd=data&format=json`);
+                if (r.ok) ol = (await r.json())[`ISBN:${raw}`] || null;
+            } catch { ol = null; }
+            try {
+                const r = await fetch(`https://www.googleapis.com/books/v1/volumes?q=isbn:${raw}&maxResults=1`);
+                if (r.ok) gb = (await r.json()).items?.[0]?.volumeInfo || null;
+            } catch { gb = null; }
+
+            if (!ol && !gb) return showToast('No encontré datos para ese ISBN.', 'warning');
+
+            // Primero Open Library (edición exacta), y Google Books como complemento
+            const pick = (...vals) => vals.find(v => v !== undefined && v !== null && v !== '' && v !== 0);
+            const yearOf = s => s ? Number(String(s).match(/\d{4}/)?.[0]) || undefined : undefined;
+            const data = {
+                title: pick(ol?.title, gb?.title),
+                authors: pick(ol?.authors?.map(a => a.name), gb?.authors)?.join(', '),
+                year: pick(yearOf(ol?.publish_date), yearOf(gb?.publishedDate)),
+                pages: pick(ol?.number_of_pages, gb?.pageCount),
+                publisher: pick(ol?.publishers?.[0]?.name, gb?.publisher),
+                genres: pick(ol?.subjects?.slice(0, 5).map(s => s.name), gb?.categories)?.join(', '),
+                language: gb?.language,
+                overview: gb?.description,
+                cover: ol?.cover?.medium || gb?.imageLinks?.thumbnail?.replace('http://', 'https://')
+            };
+
+            const setIfEmpty = (id, val) => {
+                const el = document.getElementById(id);
+                if (el && !el.value.trim() && val !== undefined && val !== null && val !== '') el.value = val;
+            };
+            setIfEmpty('man-title', data.title);
+            setIfEmpty('man-authors', data.authors);
+            setIfEmpty('man-year', data.year);
+            setIfEmpty('man-pages', data.pages);
+            setIfEmpty('man-publisher', data.publisher);
+            setIfEmpty('man-genres', data.genres);
+            setIfEmpty('man-language', data.language);
+            setIfEmpty('man-overview', data.overview);
+            setIfEmpty('man-cover-url', data.cover);
+
+            const fuentes = [ol && 'Open Library', gb && 'Google Books'].filter(Boolean).join(' y ');
+            showToast(`Datos completados desde ${fuentes}. Revisalos antes de guardar.`, 'success');
+        }
+
         function saveManualBook() {
             const title = document.getElementById('man-title').value.trim();
+            const originalTitle = document.getElementById('man-original-title').value.trim();
             if (!title) return showToast('El título es obligatorio.', 'warning');
             const authors = document.getElementById('man-authors').value.split(',').map(normalizeName).filter(Boolean);
             const year = Number(document.getElementById('man-year').value) || null;
@@ -1510,18 +1572,24 @@
             const publisher = document.getElementById('man-publisher').value.trim();
             const genres = document.getElementById('man-genres').value.split(',').map(s => s.trim()).filter(Boolean);
             const coverUrl = document.getElementById('man-cover-url').value.trim();
+            const isbn = document.getElementById('man-isbn').value.replace(/[^0-9Xx]/g, '');
+            const overview = document.getElementById('man-overview').value.trim();
+            const language = document.getElementById('man-language').value.trim() || 'es';
             const fecha = document.getElementById('book-read-date').value; // vacío = sin fecha de lectura
 
             const newBook = normalizeBook({
                 id: 'manual-' + Date.now(),
                 title,
+                originalTitle,
                 authors,
                 year,
                 editionYear,
                 pages,
                 publisher,
                 genres,
-                language: 'es',
+                language,
+                isbn,
+                overview,
                 cover: manualCoverDataUrl || coverUrl || PLACEHOLDER_COVER,
                 readDates: fecha ? [fecha] : [],
                 topics: [],
@@ -1529,6 +1597,7 @@
             });
             manualCoverDataUrl = '';
             document.getElementById('man-title').value = '';
+            document.getElementById('man-original-title').value = '';
             document.getElementById('man-authors').value = '';
             document.getElementById('man-year').value = '';
             document.getElementById('man-edition-year').value = '';
@@ -1536,6 +1605,9 @@
             document.getElementById('man-publisher').value = '';
             document.getElementById('man-genres').value = '';
             document.getElementById('man-cover-url').value = '';
+            document.getElementById('man-isbn').value = '';
+            document.getElementById('man-language').value = '';
+            document.getElementById('man-overview').value = '';
             document.getElementById('man-cover-file-label').textContent = 'Subir foto de portada';
 
             books.unshift(newBook);
