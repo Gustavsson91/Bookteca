@@ -73,6 +73,10 @@
             .portada-mob { display: block; }
             .portada-desk { display: none; }
         }
+        /* Celular: filtros plegados hasta tocar "Filtros" */
+        @media (max-width: 639px) {
+            #filtros-grid:not(.mostrar-filtros) .filtro-item { display: none; }
+        }
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -125,6 +129,10 @@
 
                 <!-- Botón configuración Sincronización / API -->
                 <div class="flex items-center gap-2">
+                    <a href="https://gustavsson91.github.io/Filmoteca/CineArchivo.html" target="_blank" rel="noopener" title="Ir a la Filmoteca" class="p-2.5 rounded-xl bg-library-900 border border-library-700/60 text-zinc-300 hover:text-emerald-400 hover:border-emerald-500/40 transition-all flex items-center gap-2 text-xs font-medium">
+                        <i class="fa-solid fa-film"></i>
+                        <span class="hidden sm:inline">Filmoteca</span>
+                    </a>
                     <span id="cloud-status" class="hidden sm:flex items-center gap-1.5 text-[11px] text-zinc-400 bg-library-900 border border-library-700/60 px-2.5 py-1.5 rounded-xl" title="Estado de sincronización">
                         <span class="w-2 h-2 rounded-full bg-zinc-500"></span> Local
                     </span>
@@ -153,30 +161,34 @@
         =========================================== -->
         <section id="tab-catalog" class="space-y-6">
             <!-- Barra de filtros: buscar y filtrar -->
-            <div class="bg-library-900 border border-library-700/60 rounded-2xl p-4 shadow-lg space-y-4">
+            <div class="bg-library-900 border border-library-700/60 rounded-2xl p-3 sm:p-4 shadow-lg space-y-3 sm:space-y-4">
                 <div>
-                    <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 mb-2">Buscar y filtrar</p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.6fr_repeat(6,minmax(0,1fr))] gap-3">
-                        <div class="sm:col-span-2 relative">
+                    <p class="hidden sm:block text-[11px] font-semibold uppercase tracking-wider text-zinc-500 mb-2">Buscar y filtrar</p>
+                    <div id="filtros-grid" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-[1.6fr_repeat(6,minmax(0,1fr))] gap-2 sm:gap-3">
+                        <div class="col-span-2 relative">
                             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-sm"></i>
                             <input type="text" id="filter-search" autocomplete="off" oninput="renderCatalog()" placeholder="Buscar título, autor, editorial o tema..." class="w-full bg-library-950 border border-library-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500">
                         </div>
-                        <select id="filter-read-year" onchange="renderCatalog()" class="w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-2.5 py-2.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500">
+                        <button type="button" id="btn-filtros" onclick="toggleFiltrosMovil()" class="sm:hidden col-span-2 w-full px-3 py-2 rounded-xl bg-library-950 border border-library-700 text-xs text-zinc-200 flex items-center justify-between">
+                            <span>Filtros</span>
+                            <i id="btn-filtros-icon" class="fa-solid fa-chevron-down text-[10px]"></i>
+                        </button>
+                        <select id="filter-read-year" onchange="renderCatalog()" class="filtro-item w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-2.5 py-2.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500">
                             <option value="">Leído: todos</option>
                         </select>
-                        <select id="filter-pub-year" onchange="renderCatalog()" class="w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-2.5 py-2.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500">
+                        <select id="filter-pub-year" onchange="renderCatalog()" class="filtro-item w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-2.5 py-2.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500">
                             <option value="">Publicado: todos</option>
                         </select>
-                        <select id="filter-edition-year" onchange="renderCatalog()" class="w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-2.5 py-2.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500">
+                        <select id="filter-edition-year" onchange="renderCatalog()" class="filtro-item w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-2.5 py-2.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500">
                             <option value="">Edición: todos</option>
                         </select>
-                        <select id="filter-author" onchange="renderCatalog()" class="w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-2.5 py-2.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500">
+                        <select id="filter-author" onchange="renderCatalog()" class="filtro-item w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-2.5 py-2.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500">
                             <option value="">Autor: todos</option>
                         </select>
-                        <select id="filter-genre" onchange="renderCatalog()" class="w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-2.5 py-2.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500">
+                        <select id="filter-genre" onchange="renderCatalog()" class="filtro-item w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-2.5 py-2.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500">
                             <option value="">Género: todos</option>
                         </select>
-                        <select id="filter-kind" onchange="renderCatalog()" class="w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-2.5 py-2.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500">
+                        <select id="filter-kind" onchange="renderCatalog()" class="filtro-item w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-2.5 py-2.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500">
                             <option value="">Tipo: todos</option>
                             <option value="ficcion">Ficción</option>
                             <option value="academico">Académico</option>
@@ -186,7 +198,7 @@
                 </div>
 
                 <div class="border-t border-library-700/60 pt-4">
-                    <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 mb-2">Ordenar por</p>
+                    <p class="hidden sm:block text-[11px] font-semibold uppercase tracking-wider text-zinc-500 mb-2">Ordenar por</p>
                     <div class="flex gap-2 max-w-md">
                         <select id="filter-sort" onchange="renderCatalog()" class="flex-1 min-w-0 w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-3 py-2.5 text-sm text-zinc-200 focus:outline-none focus:border-emerald-500">
                             <option value="read">Fecha de lectura</option>
@@ -363,6 +375,7 @@
                         <div class="flex gap-2">
                             <input type="text" id="man-isbn" placeholder="ISBN (opcional)" class="flex-1 min-w-0 bg-library-900 border border-library-700 rounded-lg px-3 py-2 text-white">
                             <button type="button" onclick="fillBookFromISBN()" class="shrink-0 px-3 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-medium">Completar</button>
+                            <button type="button" onclick="abrirEscaner()" title="Escanear código de barras con la cámara" class="shrink-0 px-3 rounded-lg bg-library-800 hover:bg-library-700 text-zinc-200 border border-library-700 text-xs font-medium"><i class="fa-solid fa-barcode"></i> Escanear</button>
                         </div>
                         <input type="text" id="man-language" placeholder="Idioma (ej: es, en)" class="bg-library-900 border border-library-700 rounded-lg px-3 py-2 text-white">
                         <textarea id="man-overview" rows="2" placeholder="Sinopsis (opcional)" class="sm:col-span-2 lg:col-span-3 bg-library-900 border border-library-700 rounded-lg px-3 py-2 text-white"></textarea>
@@ -990,6 +1003,12 @@
             title: b => (b.title || '').toLowerCase(),
             author: b => ((b.authors || [])[0] || '').split(' ').pop().toLowerCase()
         };
+
+        function toggleFiltrosMovil() {
+            const grid = document.getElementById('filtros-grid');
+            const abierto = grid.classList.toggle('mostrar-filtros');
+            document.getElementById('btn-filtros-icon').className = 'fa-solid ' + (abierto ? 'fa-chevron-up' : 'fa-chevron-down') + ' text-[10px]';
+        }
 
         function toggleSortDir() {
             sortDir = sortDir === 'desc' ? 'asc' : 'desc';
@@ -1746,6 +1765,65 @@
         updateBadges();
         renderCatalog();
         if (ghToken) startCloudSync();
+
+        // ---- Escaneo de código de barras (ISBN) con la cámara ----
+        let scanStream = null, scanTimer = null, scanBusy = false;
+        async function abrirEscaner() {
+            if (!('BarcodeDetector' in window) || !navigator.mediaDevices?.getUserMedia) {
+                return showToast('Este navegador no permite escanear con la cámara. Escribí el ISBN a mano (funciona en Chrome de Android).', 'warning');
+            }
+            const msg = document.getElementById('scan-msg');
+            document.getElementById('scan-modal').classList.remove('hidden');
+            msg.textContent = 'Abriendo cámara...';
+            try {
+                scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+            } catch {
+                cerrarEscaner();
+                return showToast('No se pudo acceder a la cámara. Revisá el permiso del navegador.', 'error');
+            }
+            const video = document.getElementById('scan-video');
+            video.srcObject = scanStream;
+            await video.play().catch(() => {});
+            let detector;
+            try { detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a'] }); }
+            catch { cerrarEscaner(); return showToast('No se pudo iniciar el lector de códigos.', 'error'); }
+            msg.textContent = 'Buscando código de barras...';
+            scanTimer = setInterval(async () => {
+                if (scanBusy || video.readyState < 2) return;
+                scanBusy = true;
+                try {
+                    const codes = await detector.detect(video);
+                    const valido = codes.map(c => c.rawValue.replace(/[^0-9Xx]/g, ''))
+                        .find(v => /^(97[89]\d{10}|\d{9}[\dX])$/i.test(v));
+                    if (valido) {
+                        document.getElementById('man-isbn').value = valido;
+                        cerrarEscaner();
+                        showToast(`Código leído: ${valido}. Buscando datos...`, 'success');
+                        fillBookFromISBN();
+                    }
+                } catch { /* cuadro sin código: seguimos buscando */ }
+                scanBusy = false;
+            }, 400);
+        }
+        function cerrarEscaner() {
+            clearInterval(scanTimer); scanTimer = null;
+            if (scanStream) { scanStream.getTracks().forEach(t => t.stop()); scanStream = null; }
+            const video = document.getElementById('scan-video');
+            if (video) video.srcObject = null;
+            document.getElementById('scan-modal').classList.add('hidden');
+        }
     </script>
+
+    <!-- Panel de escaneo de ISBN -->
+    <div id="scan-modal" class="hidden fixed inset-0 z-[80] bg-black/80 flex items-center justify-center p-4">
+        <div class="bg-library-900 border border-library-700 rounded-xl p-4 w-full max-w-md">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="text-white font-semibold">Escanear ISBN</h3>
+                <button type="button" onclick="cerrarEscaner()" class="text-zinc-400 hover:text-white" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <video id="scan-video" autoplay playsinline muted class="w-full rounded-lg bg-black aspect-video object-cover"></video>
+            <p id="scan-msg" class="text-xs text-zinc-400 mt-2">Apuntá la cámara al código de barras del libro.</p>
+        </div>
+    </div>
 </body>
 </html>
