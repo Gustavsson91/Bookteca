@@ -156,28 +156,28 @@
             <div class="bg-library-900 border border-library-700/60 rounded-2xl p-4 shadow-lg space-y-4">
                 <div>
                     <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 mb-2">Buscar y filtrar</p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[2fr_repeat(6,1fr)] gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.6fr_repeat(6,minmax(0,1fr))] gap-3">
                         <div class="sm:col-span-2 relative">
                             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-sm"></i>
                             <input type="text" id="filter-search" autocomplete="off" oninput="renderCatalog()" placeholder="Buscar título, autor, editorial o tema..." class="w-full bg-library-950 border border-library-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500">
                         </div>
-                        <select id="filter-read-year" onchange="renderCatalog()" class="w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-3 py-2.5 text-sm text-zinc-200 focus:outline-none focus:border-emerald-500">
-                            <option value="">Año de lectura (Todos)</option>
+                        <select id="filter-read-year" onchange="renderCatalog()" class="w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-2.5 py-2.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500">
+                            <option value="">Leído: todos</option>
                         </select>
-                        <select id="filter-pub-year" onchange="renderCatalog()" class="w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-3 py-2.5 text-sm text-zinc-200 focus:outline-none focus:border-emerald-500">
-                            <option value="">Año de publicación (Todos)</option>
+                        <select id="filter-pub-year" onchange="renderCatalog()" class="w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-2.5 py-2.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500">
+                            <option value="">Publicado: todos</option>
                         </select>
-                        <select id="filter-edition-year" onchange="renderCatalog()" class="w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-3 py-2.5 text-sm text-zinc-200 focus:outline-none focus:border-emerald-500">
-                            <option value="">Año edición (Todos)</option>
+                        <select id="filter-edition-year" onchange="renderCatalog()" class="w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-2.5 py-2.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500">
+                            <option value="">Edición: todos</option>
                         </select>
-                        <select id="filter-author" onchange="renderCatalog()" class="w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-3 py-2.5 text-sm text-zinc-200 focus:outline-none focus:border-emerald-500">
-                            <option value="">Autor/a (Todos)</option>
+                        <select id="filter-author" onchange="renderCatalog()" class="w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-2.5 py-2.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500">
+                            <option value="">Autor: todos</option>
                         </select>
-                        <select id="filter-genre" onchange="renderCatalog()" class="w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-3 py-2.5 text-sm text-zinc-200 focus:outline-none focus:border-emerald-500">
-                            <option value="">Género (Todos)</option>
+                        <select id="filter-genre" onchange="renderCatalog()" class="w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-2.5 py-2.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500">
+                            <option value="">Género: todos</option>
                         </select>
-                        <select id="filter-kind" onchange="renderCatalog()" class="w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-3 py-2.5 text-sm text-zinc-200 focus:outline-none focus:border-emerald-500">
-                            <option value="">Tipo (Todos)</option>
+                        <select id="filter-kind" onchange="renderCatalog()" class="w-full min-w-0 bg-library-950 border border-library-700 rounded-xl px-2.5 py-2.5 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500">
+                            <option value="">Tipo: todos</option>
                             <option value="ficcion">Ficción</option>
                             <option value="academico">Académico</option>
                             <option value="sin">Sin clasificar</option>
@@ -965,11 +965,11 @@
                 (b.genres || []).forEach(g => genres.add(g));
             });
 
-            fillSelect('filter-read-year', 'Año lectura (Todos)', [...readYears].sort().reverse());
-            fillSelect('filter-pub-year', 'Año publicación (Todos)', [...pubYears].sort().reverse());
-            fillSelect('filter-edition-year', 'Año edición (Todos)', [...editionYears].sort().reverse());
-            fillSelect('filter-author', 'Autor/a (Todos)', [...authors].sort());
-            fillSelect('filter-genre', 'Género (Todos)', [...genres].sort());
+            fillSelect('filter-read-year', 'Leído: todos', [...readYears].sort().reverse());
+            fillSelect('filter-pub-year', 'Publicado: todos', [...pubYears].sort().reverse());
+            fillSelect('filter-edition-year', 'Edición: todos', [...editionYears].sort().reverse());
+            fillSelect('filter-author', 'Autor: todos', [...authors].sort());
+            fillSelect('filter-genre', 'Género: todos', [...genres].sort());
         }
 
         function fillSelect(id, defaultLabel, items) {
