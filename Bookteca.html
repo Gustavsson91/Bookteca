@@ -1096,11 +1096,16 @@
             filtered.sort((a, b) => {
                 const va = getKey(a), vb = getKey(b);
                 const ma = va === null || va === '', mb = vb === null || vb === '';
-                if (ma && mb) return 0;
-                if (ma) return 1;
-                if (mb) return -1;
-                if (typeof va === 'string') return va.localeCompare(vb) * dir;
-                return (va - vb) * dir;
+                // Los libros sin valor del criterio van siempre al final
+                if (!ma && mb) return -1;
+                if (ma && !mb) return 1;
+                let r = 0;
+                if (!ma && !mb) {
+                    r = typeof va === 'string' ? va.localeCompare(vb) * dir : (va - vb) * dir;
+                }
+                // Desempate: orden alfabético por título
+                if (r !== 0) return r;
+                return (a.title || '').localeCompare(b.title || '', 'es');
             });
 
             grid.innerHTML = filtered.map(b => `
